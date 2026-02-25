@@ -1,0 +1,487 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service & About Cards</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .card-img-top {
+      height: 200px;
+      object-fit: cover;
+    }
+    *{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Montserrat',sans-serif;
+background:#fdf8f8;
+color:#fff;
+overflow-x:hidden;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+/* ===== NAVBAR ===== */
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+background:#000; /* solid black so it doesn't merge */
+border-bottom:1px solid #333;
+z-index:1000;
+}
+
+.logo{
+font-family:'Playfair Display',serif;
+font-size:24px;
+letter-spacing:4px;
+color:#fff;
+}
+
+nav ul{
+display:flex;
+gap:40px;
+list-style:none;
+}
+
+nav ul li a{
+text-decoration:none;
+color:#ccc;
+font-weight:500;
+transition:0.3s;
+}
+
+nav ul li a:hover{
+color:#fff;
+}
+
+/* ===== HERO ===== */
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+position:relative;
+background:url('https://images.unsplash.com/photo-1520975916090-3105956dac38?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+}
+
+/* overlay */
+.hero::after{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.65);
+}
+
+/* hero content */
+.hero-content{
+position:relative;
+z-index:2;
+}
+
+.hero h1{
+font-family:'Playfair Display',serif;
+font-size:70px;
+letter-spacing:8px;
+animation:fadeUp 1.5s ease forwards;
+opacity:0;
+}
+
+.hero p{
+margin-top:20px;
+letter-spacing:4px;
+color:#ccc;
+animation:fadeUp 2s ease forwards;
+opacity:0;
+}
+
+.btn{
+display:inline-block;
+margin-top:35px;
+padding:14px 40px;
+border:1px solid #fff;
+color:#fff;
+text-decoration:none;
+transition:0.3s;
+}
+
+.btn:hover{
+background:#fff;
+color:#000;
+}
+
+/* ===== SECTION ===== */
+section{
+padding:120px 8%;
+text-align:center;
+background:#111;
+border-top:1px solid #222;
+}
+
+h2{
+font-family:'Playfair Display',serif;
+font-size:38px;
+margin-bottom:20px;
+color: #000;
+}
+
+section p{
+max-width:800px;
+margin:auto;
+color:#0a0a0a;
+line-height:1.7;
+}
+
+/* ===== FOOTER ===== */
+footer{
+background:#000;
+padding:40px 8%;
+text-align:center;
+border-top:1px solid #222;
+}
+
+footer h3{
+font-family:'Playfair Display',serif;
+margin-bottom:15px;
+}
+
+footer p{
+margin:5px 0;
+color:#e9d6d6;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeUp{
+from{
+transform:translateY(40px);
+opacity:0;
+}
+to{
+transform:translateY(0);
+opacity:1;
+}
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+
+nav{
+flex-direction:column;
+gap:15px;
+}
+
+nav ul{
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.hero h1{
+font-size:40px;
+}
+
+section{
+padding:100px 6%;
+}
+/* ===== CONTACT FORM ===== */
+
+.contact-container{
+max-width:600px;
+margin:50px auto 0;
+}
+
+form{
+display:flex;
+flex-direction:column;
+gap:30px;
+color: #020202;
+}
+
+.input-group{
+position:relative;
+}
+
+.input-group input,
+.input-group textarea{
+width:100%;
+padding:15px 10px;
+background:transparent;
+border:none;
+border-bottom:1px solid #020202;
+color:#030303;
+font-size:15px;
+outline:none;
+}
+
+.input-group label{
+position:absolute;
+left:10px;
+top:15px;
+color:#161616;
+transition:0.3s;
+pointer-events:none;
+}
+
+.input-group input:focus + label,
+.input-group input:valid + label,
+.input-group textarea:focus + label,
+.input-group textarea:valid + label{
+top:-10px;
+font-size:12px;
+color:#111111;
+}
+
+.submit-btn{
+padding:14px;
+background:#131212;
+color:#070707;
+border:none;
+cursor:pointer;
+font-weight:600;
+letter-spacing:2px;
+transition:0.3s;
+}
+
+.submit-btn:hover{
+background:#0c0c0c;
+}
+
+#formMessage{
+margin-top:10px;
+font-size:14px;
+color:#0f0f0f;
+}
+
+}
+
+  </style>
+</head>
+
+<!-- NAVBAR -->
+<nav>
+<div class="logo">HUSMA COLLECTION</div>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="hero-content">
+<h1>HUSMA COLLECTION</h1>
+<p>Minimal • Luxury • Timeless</p>
+<a href="#home" class="btn">Discover More</a>
+</div>
+</section>
+<body class="bg-light">
+
+  <div class="container my-5">
+
+    <!-- Services Section -->
+    <h2 class="mb-4 text-center">Our Services</h2>
+    <div class="row g-4">
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100">
+          <img src="./1688_image_share_0aec1370e51c817d860fc98552a9c2a6.jpg.jpeg" class="card-img-top" alt="Service 1">
+          <div class="card-body">
+            <h5 class="card-title">Service One</h5>
+            <p class="card-text">This is a brief description of service one. Fully responsive and clean design.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100">
+          <img src="./1688_image_share_17cb9a39560e24025207f1d0f1101c1f.jpg.jpeg" class="card-img-top" alt="Service 2">
+          <div class="card-body">
+            <h5 class="card-title">Service Two</h5>
+            <p class="card-text">This is a brief description of service two. Bootstrap makes it mobile-friendly.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100">
+          <img src="./1688_image_share_25f91f4f22b894e8af758201cf3dee01.jpg.jpeg" class="card-img-top" alt="Service 3">
+          <div class="card-body">
+            <h5 class="card-title">Service Three</h5>
+            <p class="card-text">This is a brief description of service three with proper spacing and styling.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100">
+          <img src="./1688_image_share_5845d1e3d9db6f8f26fa8b20cb8c8372.jpg.jpeg" class="card-img-top" alt="Service 1">
+          <div class="card-body">
+            <h5 class="card-title">Service One</h5>
+            <p class="card-text">This is a brief description of service one. Fully responsive and clean design.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100">
+          <img src="./1688_image_share_26c7b1399afdf317dd8624a323341a55.jpg.jpeg" class="card-img-top" alt="Service 2">
+          <div class="card-body">
+            <h5 class="card-title">Service Two</h5>
+            <p class="card-text">This is a brief description of service two. Bootstrap makes it mobile-friendly.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100">
+          <img src="./1688_image_share_43b37a6dea0e07b4993c22b2b3999aa4.jpg.jpeg" class="card-img-top" alt="Service 3">
+          <div class="card-body">
+            <h5 class="card-title">Service Three</h5>
+            <p class="card-text">This is a brief description of service three with proper spacing and styling.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100">
+          <img src="./1688_image_share_ec4935a2b0dc21aff3bec7992828cedd.jpg.jpeg" class="card-img-top" alt="Service 1">
+          <div class="card-body">
+            <h5 class="card-title">Service One</h5>
+            <p class="card-text">This is a brief description of service one. Fully responsive and clean design.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100">
+          <img src="./1688_image_share_de62220ffeb44c7fe2cc8f1d9ad9c87b.jpg (1).jpeg" class="card-img-top" alt="Service 2">
+          <div class="card-body">
+            <h5 class="card-title">Service Two</h5>
+            <p class="card-text">This is a brief description of service two. Bootstrap makes it mobile-friendly.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100">
+          <img src="./1688_image_share_a297a93ddb91e650405abfe338ee5896.jpg.jpeg" class="card-img-top" alt="Service 3">
+          <div class="card-body">
+            <h5 class="card-title">Service Three</h5>
+            <p class="card-text">This is a brief description of service three with proper spacing and styling.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- About Section -->
+    <h2 class="my-5 text-center">About Us</h2>
+    <div class="row g-4">
+      <div class="col-12 col-md-6">
+        <div class="card h-100">
+          <img src="./1688_image_share_994bd05c7e6d94c17a9af0d35a6f579e.jpg.jpeg" class="card-img-top" alt="About Image 1">
+          <div class="card-body">
+            <h5 class="card-title">Our Mission</h5>
+            <p class="card-text">We aim to provide high-quality services and solutions to our clients. Fully responsive design using Bootstrap.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6">
+        <div class="card h-100">
+          <img src="./1688_image_share_9186c58836e281233338473146a2a960.jpg.jpeg" class="card-img-top" alt="About Image 2">
+          <div class="card-body">
+            <h5 class="card-title">Our Vision</h5>
+            <p class="card-text">Our vision is to become a leading company in our field, ensuring satisfaction and excellence.</p>
+        </div>
+        </div>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-12 col-md-6">
+        <div class="card h-100">
+          <img src="./1688_image_share_8dac01ec6d1bf3569ba9a9aa2256ba85.jpg.jpeg" class="card-img-top" alt="About Image 1">
+          <div class="card-body">
+            <h5 class="card-title">Our Mission</h5>
+            <p class="card-text">We aim to provide high-quality services and solutions to our clients. Fully responsive design using Bootstrap.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6">
+        <div class="card h-100">
+          <img src="./1688_image_share_589c6533dd1df95c4e21ae2fe8d482cb.jpg.jpeg" class="card-img-top" alt="About Image 2">
+          <div class="card-body">
+            <h5 class="card-title">Our Vision</h5>
+            <p class="card-text">Our vision is to become a leading company in our field, ensuring satisfaction and excellence.</p>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Form with Validation -->
+    <h2 class="my-5 text-center">Contact Us</h2>
+    <form class="needs-validation" novalidate>
+      <div class="mb-3" style="color: #000;">
+        <label for="name" class="form-label">Name</label>
+        <input type="text" class="form-control border-dark" id="name" required>
+        <div class="invalid-feedback">
+          Please enter your name.
+        </div>
+      </div>
+      <div class="mb-3" style="color: #000;">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" class="form-control border-dark" id="email" required>
+        <div class="invalid-feedback">
+          Please enter a valid email.
+        </div>
+      </div>
+      <div class="mb-3" style="color: #020202;">
+        <label for="message" class="form-label">Message</label>
+        <textarea class="form-control border-dark" id="message" rows="4" required></textarea>
+        <div class="invalid-feedback">
+          Please write your message.
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">Send Message</button>
+    </form>
+  </div>
+
+  <!-- Bootstrap JS for Validation -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Bootstrap form validation
+    (() => {
+      'use strict'
+      const forms = document.querySelectorAll('.needs-validation')
+      Array.from(forms).forEach(form => {
+        form.addEventListener('submit', event => {
+          if (!form.checkValidity()) {
+            event.preventDefault()
+            event.stopPropagation()
+          }
+          form.classList.add('was-validated')
+        }, false)
+      })
+    })()
+  </script>
+<!-- FOOTER -->
+<footer>
+<h3>HUSMA COLLECTION</h3>
+<p>husmacollection-284@gmail.com</p>
+<p>03462134603</p>
+<p>© 2026 HUSMA COLLECTION | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
+</body>
+</html>
